@@ -29,8 +29,7 @@ OBJS	+=    psp/VideoGu.o	\
 OBJS	+=	psp/main.o 	\
 		psp/menuplus.o \
 		psp/menuplus2.o \
-		psp/config.o \
-		psp/usb.o
+		psp/config.o
 
 OBJS	+= psp/sound.o
 
@@ -117,9 +116,6 @@ psp/menuplus2.o: psp/menuplus2.c
 	$(CC) $(addprefix -I,$(INCDIR)) $(CFLAGS_OS) -c -o $@ $<
 
 config.o: config.c
-	$(CC) $(addprefix -I,$(INCDIR)) $(CFLAGS_OS) -c -o $@ $<
-
-usb.o: usb.c
 	$(CC) $(addprefix -I,$(INCDIR)) $(CFLAGS_OS) -c -o $@ $<
 
 fileio.o: fileio.c
