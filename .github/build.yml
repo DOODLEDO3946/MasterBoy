@@ -1,0 +1,40 @@
+name: Build MasterBoy
+
+on: [ push, pull_request, workflow_dispatch ]
+
+# written referencing apollo save tool psp's CI
+
+jobs:
+  build_pkg:
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Set env vars
+      run: |
+        echo "sha_name=$(echo ${GITHUB_SHA} | cut -c1-8)" >> $GITHUB_ENV
+        echo "PSPDEV=${GITHUB_WORKSPACE}/pspdev" >> $GITHUB_ENV
+
+    - name: Install packages
+      run: |
+        sudo apt update
+        sudo apt install -y make xz-utils gcc
+        sudo apt-get install -y build-essential cmake pkgconf libreadline8 libusb-0.1 libgpgme11 libarchive-tools fakeroot
+
+    - name: Download PSP SDK
+      run: |
+        curl -sL https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest-x86_64.tar.gz | tar xvz -C ./
+
+    - name: Build MasterBoy
+      run: |
+        make -f Makefile.psp
+
+    - name: Push package artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: RemoteJoyLite_${{ env.sha_name }}
+        path: |
+          MasterBoy
+        #if-no-files-found: error
