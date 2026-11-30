@@ -39,7 +39,6 @@ jobs:
 
     - name: Build MasterBoy
       run: |
-        make clean
         make -f Makefile.psp
 
     - name: Push package artifact
