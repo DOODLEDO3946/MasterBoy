@@ -1,3 +1,5 @@
+#pragma once
+
 #include <pspusb.h>
 #include <pspusbstor.h>
 #include <pspsdk.h>
