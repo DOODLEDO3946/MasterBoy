@@ -42,6 +42,13 @@ jobs:
         make -f Makefile.psp clean
         make -f Makefile.psp
 
+    - name: Locate PSP executable
+      run: |
+        echo "Current directory:"
+        pwd
+        echo "Generated files:"
+        find . -iname "*.pbp" -o -iname "*.elf"
+
     - name: Push package artifact
       uses: actions/upload-artifact@v4
       with:
