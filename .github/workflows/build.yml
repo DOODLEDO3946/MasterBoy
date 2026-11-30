@@ -22,7 +22,7 @@ jobs:
       run: |
         sudo apt update
         sudo apt install -y make xz-utils gcc
-        sudo apt upgrade -y
+      #  sudo apt upgrade -y
 
     - name: Download PSP SDK
       run: |
@@ -39,6 +39,7 @@ jobs:
 
     - name: Build MasterBoy
       run: |
+        make -f Makefile.psp clean
         make -f Makefile.psp
 
     - name: Push package artifact

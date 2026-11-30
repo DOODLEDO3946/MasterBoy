@@ -12,6 +12,5 @@
 #include "gz.h"
 #include "VirtualGz.h"
 #include "PspSound.h"
-#include "usb.h"
 
 #endif
