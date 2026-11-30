@@ -33,7 +33,8 @@ jobs:
         git clone https://github.com/dogo/oslib
         cd oslib
         git submodule update --init --recursive
-        sh install.sh
+        #sh install.sh
+        make && make install
         cd ../
 
     - name: Build MasterBoy
