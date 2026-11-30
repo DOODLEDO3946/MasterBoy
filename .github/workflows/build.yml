@@ -47,5 +47,5 @@ jobs:
       with:
         name: RemoteJoyLite_${{ env.sha_name }}
         path: |
-          MasterBoy
-        #if-no-files-found: error
+          EBOOT.pbp
+        if-no-files-found: error
