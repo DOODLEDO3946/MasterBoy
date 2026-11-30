@@ -4449,7 +4449,7 @@ static void menuOnSecondPassed()
 			batteryTime[0] = 0;
 		batteryPercentage = scePowerGetBatteryLifePercent();
 		sprintf(menuInfoBattery, "%02i:%02i | Batt: %i%%%s, %i�C",
-			local_time.hour, local_time.minutes,
+			local_time.hour, local_time.minute,
 			batteryPercentage,
 			batteryTime,
 			scePowerGetBatteryTemp());
@@ -4463,7 +4463,7 @@ static void menuOnSecondPassed()
 				scePowerGetBatteryTemp());*/
 	}
 	else
-		sprintf(menuInfoBattery, "%02i:%02i", local_time.hour, local_time.minutes);
+		sprintf(menuInfoBattery, "%02i:%02i", local_time.hour, local_time.minute);
 }
 
 void menuPlusShowMenu()
