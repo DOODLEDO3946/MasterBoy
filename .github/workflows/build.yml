@@ -40,7 +40,7 @@ jobs:
     - name: Build MasterBoy
       run: |
         make -f Makefile.psp clean
-        make -f Makefile.psp
+        make -f Makefile.psp EBOOT.PBP
 
     - name: Locate PSP executable
       run: |
