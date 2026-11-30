@@ -27,15 +27,6 @@ jobs:
     - name: Download PSP SDK
       run: |
         curl -sL https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest-x86_64.tar.gz | tar xvz -C ./
-      
-    #- name: Download OSLib
-    #  run: |
-    #    git clone https://github.com/dogo/oslib
-    #    cd oslib
-    #    git submodule update --init --recursive
-    #    #sh install.sh
-    #    make && make install
-    #    cd ../
 
     - name: Build MasterBoy
       run: |
@@ -52,7 +43,7 @@ jobs:
     - name: Push package artifact
       uses: actions/upload-artifact@v4
       with:
-        name: RemoteJoyLite_${{ env.sha_name }}
+        name: MasterBoy_${{ env.sha_name }}
         path: |
           EBOOT.PBP
         if-no-files-found: error
