@@ -16,6 +16,7 @@ jobs:
       run: |
         echo "sha_name=$(echo ${GITHUB_SHA} | cut -c1-8)" >> $GITHUB_ENV
         echo "PSPDEV=${GITHUB_WORKSPACE}/pspdev" >> $GITHUB_ENV
+        echo "${GITHUB_WORKSPACE}/pspdev/bin" >> $GITHUB_PATH
 
     - name: Install packages
       run: |
@@ -26,6 +27,14 @@ jobs:
     - name: Download PSP SDK
       run: |
         curl -sL https://github.com/pspdev/pspdev/releases/latest/download/pspdev-ubuntu-latest-x86_64.tar.gz | tar xvz -C ./
+      
+    - name: Download OSLib
+      run: |
+        git clone https://github.com/dogo/oslib
+        cd oslib
+        make
+        make install
+        cd ../
 
     - name: Build MasterBoy
       run: |
