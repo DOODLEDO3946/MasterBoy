@@ -47,5 +47,5 @@ jobs:
       with:
         name: RemoteJoyLite_${{ env.sha_name }}
         path: |
-          EBOOT.pbp
+          EBOOT.PBP
         if-no-files-found: error
