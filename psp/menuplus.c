@@ -9,8 +9,8 @@
 /*
 	Stick analogique: bits 24-27 de held.value
 	Chercher PADDING et enlever!!!
-	(c'est là juste pour fixer les pertes de performances dans certaines build)
-	Référence: 82% sonic 1 jungle zone
+	(c'est lï¿½ juste pour fixer les pertes de performances dans certaines build)
+	Rï¿½fï¿½rence: 82% sonic 1 jungle zone
 */
 
 #ifdef DEBUG_MODE
@@ -80,7 +80,7 @@ char menuRamStateFileName[MAX_PATH];
 
 
 /*
-	Fonctions spéciales
+	Fonctions spï¿½ciales
 */
 
 //Strcpy mais avec une taille max ^^
@@ -299,21 +299,21 @@ OSL_CONTROLLER *MyReadKeys()
 	/*
 		CODE AUTO-REPEAT
 	*/
-	if (osl_keys->autoRepeatInterval > 0)			{					//Auto repeat activé?
-		//Si ça change -> compteur à zéro
+	if (osl_keys->autoRepeatInterval > 0)			{					//Auto repeat activï¿½?
+		//Si ï¿½a change -> compteur ï¿½ zï¿½ro
 		if (osl_keys->lastHeld.value != ctl.Buttons)
 			osl_keys->autoRepeatCounter=0;
 		else			{
 			osl_keys->autoRepeatCounter++;
 			if (osl_keys->autoRepeatCounter >= osl_keys->autoRepeatInit)			{
-				//AutoRepeat déclenché -> déclenchement toutes les autoRepeatInterval coups
+				//AutoRepeat dï¿½clenchï¿½ -> dï¿½clenchement toutes les autoRepeatInterval coups
 				if ((osl_keys->autoRepeatCounter - osl_keys->autoRepeatInit) % osl_keys->autoRepeatInterval == 0)
 					osl_keys->lastHeld.value &= ~osl_keys->autoRepeatMask;
 			}
 		}
 	}
 
-	//Trop long => désactive le stick pour le menu (il y a un problème)
+	//Trop long => dï¿½sactive le stick pour le menu (il y a un problï¿½me)
 	if (osl_keys->autoRepeatCounter > 1000 && (ctl.Buttons & ~oldButtons) && menuConfig.ctrl.analog.toPad
 		&& osl_keys->lastHeld.value)				{
 		menuConfig.ctrl.analog.toPad = 0;
@@ -337,7 +337,7 @@ OSL_CONTROLLER *MyReadKeys()
 		osl_keys->pressed.value = 0;
 	}
 
-	//Gérer les shortcuts
+	//Gï¿½rer les shortcuts
 	menuGetMenuKeys((u32*)&osl_keys->held.value);
 
 	return osl_keys;
@@ -378,7 +378,7 @@ float rangeAnglef(float angle)
 	return angle;
 }
 
-//Adapte angle2 à angle1
+//Adapte angle2 ï¿½ angle1
 float adapteAnglef(float angle1, float angle2)
 {
 	if (angle2 > angle1 + 180.f)
@@ -404,9 +404,9 @@ void menuGetMenuKeys(u32 *pad)		{
 				else if (menuPressedKeysAutorepeatMask & (1 << key))		{
 					menuPressedKeys.acuts[key]++;
 					if (menuPressedKeys.acuts[key] >= menuPressedKeysAutorepeatInit)			{
-						//AutoRepeat déclenché
+						//AutoRepeat dï¿½clenchï¿½
 						if ((menuPressedKeys.acuts[key] - menuPressedKeysAutorepeatInit) % menuPressedKeysAutorepeatDelay == 0)			{
-							//Déclenchement une nouvelle fois
+							//Dï¿½clenchement une nouvelle fois
 							menuPressedKeys.acuts[key] -= menuPressedKeysAutorepeatDelay;
 							thisKey = 1;
 						}
@@ -433,7 +433,7 @@ void menuGetMenuKeys(u32 *pad)		{
 
 	//Ca merde avec le R + haut / bas dans les listes!
 /*	if (keyFound >= 0)			{
-		//Ne pas être prise en compte par les autres
+		//Ne pas ï¿½tre prise en compte par les autres
 		*pad &= ~menuConfig.ctrl.acuts[keyFound];
 		if (pressed)
 			*pressed &= ~menuConfig.ctrl.acuts[keyFound];
@@ -444,7 +444,7 @@ void menuGetMenuKeys(u32 *pad)		{
 
 int menuGetMenuKey(u32 *pad, int key)		{
 	if (menuPressedKeys.acuts[key])
-		//Pour simuler comment ça se passait avant
+		//Pour simuler comment ï¿½a se passait avant
 		*pad &= ~menuConfig.ctrl.acuts[key];
 
 	if (gblShortcutKey == key)
@@ -455,7 +455,7 @@ int menuGetMenuKey(u32 *pad, int key)		{
 /*	if (!menuConfig.ctrl.acuts[key])
 		return 0;
 	if (((*pad) & menuConfig.ctrl.acuts[key]) == menuConfig.ctrl.acuts[key])		{
-		//Ne pas être prise en compte par les autres
+		//Ne pas ï¿½tre prise en compte par les autres
 		*pad &= ~menuConfig.ctrl.acuts[key];
 		if (!menuPressedKeys.acuts[key])			{
 			menuPressedKeys.acuts[key] = 1;
@@ -465,9 +465,9 @@ int menuGetMenuKey(u32 *pad, int key)		{
 		else if (menuPressedKeysAutorepeatMask & (1 << key))		{
 			menuPressedKeys.acuts[key]++;
 			if (menuPressedKeys.acuts[key] >= menuPressedKeysAutorepeatInit)			{
-				//AutoRepeat déclenché
+				//AutoRepeat dï¿½clenchï¿½
 				if ((menuPressedKeys.acuts[key] - menuPressedKeysAutorepeatInit) % menuPressedKeysAutorepeatDelay == 0)			{
-					//Déclenchement une nouvelle fois
+					//Dï¿½clenchement une nouvelle fois
 					menuPressedKeys.acuts[key] -= menuPressedKeysAutorepeatDelay;
 					return 1;
 				}
@@ -584,7 +584,7 @@ char *FctFtGlow(int type, char *ptr)		{
 
 void menuDisplayStatusMessage(char *message, int time)			{
 	safe_strcpy(menuStatusMessage, message, sizeof(menuStatusMessage));
-	//Par défaut: 2 secondes
+	//Par dï¿½faut: 2 secondes
 	if (time == -1)
 		time = 120;
 	menuStatusActive = time;
@@ -621,7 +621,7 @@ int GestionEventStandardInt(SUBMENU *menu, SUBMENUITEM *sub, u32 event, u32 type
 			sprintf(((SUBMENUMINMAX*)menu->items)->value, str, *value);
 		}
 		else		{
-			//Pas trouvé => option par défaut
+			//Pas trouvï¿½ => option par dï¿½faut
 			if (!SelectSubMenuItemPositionByValueInt(menu, *value))
 				SelectSubMenuItemPositionByValueInt(menu, MASK_DEFAULT_MENU_VALUE);
 		}
@@ -851,7 +851,7 @@ void OuvreFichierPalette(int crc, char *fonction)		{
 			char tempCrc[100];
 			sprintf(tempCrc, "[%08x]", crc);
 			tilePalReinit();
-			//Si la section correspondant au crc actuel n'existe pas, on utilise le profil par défaut [default].
+			//Si la section correspondant au crc actuel n'existe pas, on utilise le profil par dï¿½faut [default].
 			if (!OuvreFichierConfig(gblColorItPaletteFileName, tempCrc))
 				OuvreFichierConfig(gblColorItPaletteFileName, "[default]");
 		}
@@ -1028,7 +1028,7 @@ int fctMainFileStateLoad(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 		FillExistingSlots(menu, 0);
 	}
 	else if (event == EVENT_SELECT)		{
-		//Pas de jeu chargé?
+		//Pas de jeu chargï¿½?
 		if (!DoesSlotExists(sub->prop1))
 			return 0;
 		pspLoadState(sub->prop1);
@@ -1045,7 +1045,7 @@ int fctMainFileStateSave(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 		FillExistingSlots(menu, RGB(128, 192, 255));
 	}
 	if (event == EVENT_SELECT)		{
-		//Pas de jeu chargé?
+		//Pas de jeu chargï¿½?
 		if (!menuConfig.file.filename[0])
 			return 0;
 		if (sub->prop1 != STATE_RAM)		{
@@ -1072,12 +1072,12 @@ int fctMainFileStateDelete(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 		FillExistingSlots(menu, 0);
 	}
 	if (event == EVENT_SELECT)		{
-		//Pas de jeu chargé?
+		//Pas de jeu chargï¿½?
 		if (!DoesSlotExists(sub->prop1))
 			return 0;
 		if (MessageBox("The selected state will be permanently deleted. Are you sure?", "Confirmation", MB_YESNO))		{
 			char name[MAX_PATH];
-			//Effacer l'état
+			//Effacer l'ï¿½tat
 			if (sub->prop1 == STATE_RAM)
 				menuRamStateFileName[0] = 0;
 			else	{
@@ -1114,7 +1114,7 @@ char *menuGetKeyName(char *dest, u32 maxLen, char *separator, u32 key)		{
 		16, 17, 23,									//Home/Hold/Note
 		8, 9,										//L/R
 		3, 0,										//Start/Select
-		12, 13, 14, 15,								//Triangle/Rond/Croix/Carré
+		12, 13, 14, 15,								//Triangle/Rond/Croix/Carrï¿½
 		4, 5, 6, 7,									//Haut/Gauche/Bas/Droite
 		24, 25, 26, 27,								//Analog
 	};
@@ -1162,7 +1162,7 @@ int menuRedefineGetNewKey(SUBMENUITEM *sub)		{
 	counter = 0;
 	lastValue = (osl_keys->held.value & STDKEYMASK);
 	do			{
-		//S'il appuie une touche et la lâche, ça la prend en compte, mais pas les flèches
+		//S'il appuie une touche et la lï¿½che, ï¿½a la prend en compte, mais pas les flï¿½ches
 		if (((osl_keys->held.value & STDKEYMASK) == lastValue || (osl_keys->held.value & lastValue) == osl_keys->held.value) &&
 			(lastValue & 0x00f000f0) == (osl_keys->held.value & 0x00f000f0) /*|| !(osl_keys->held.value & STDKEYMASK)*/)
 			counter++;
@@ -1187,9 +1187,9 @@ int fctMainCtrlRedefine(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 			menuGetKeyName(GetSubMenuItemByInt(menu, i)->value, 20, "/", menuConfig.ctrl.akeys[i]);
 	}
 	if (event == EVENT_SELECT)		{
-/*		//Récupère la touche
+/*		//Rï¿½cupï¿½re la touche
 		int result = menuRedefineGetNewKey(sub), i;
-		//Vérifie que ce n'est pas la même qu'une autre!
+		//Vï¿½rifie que ce n'est pas la mï¿½me qu'une autre!
 		for (i=0;i<NBRE_TOUCHES;i++)	{
 			if (menuConfig.ctrl.akeys[i] == result)
 				break;
@@ -1197,13 +1197,13 @@ int fctMainCtrlRedefine(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 		if (i >= NBRE_TOUCHES)
 			menuConfig.ctrl.akeys[sub->prop1] = result;
 		else if (i != sub->prop1)		{
-			//La touche existe déjà
+			//La touche existe dï¿½jï¿½
 			sprintf(menuTempMessageText, "Sorry, this key is already used for \'%s\'!", GetSubMenuItemByInt(menu, i)->name);
 			MessageBoxTemp(menuTempMessageText, "Error", MB_NONE, 200, 120);
 		}*/
 		menuConfig.ctrl.akeys[sub->prop1] = menuRedefineGetNewKey(sub);
 
-		//Met à jour le menu
+		//Met ï¿½ jour le menu
 		fctMainCtrlRedefine(menu, sub, EVENT_INIT);
 	}
 	if (event == EVENT_DEFAULT)			{
@@ -1224,27 +1224,27 @@ int fctMainCtrlShortcuts(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 			menuGetKeyName(GetSubMenuItemByInt(menu, i)->value, 20, "+", menuConfig.ctrl.acuts[i]);
 	}
 	if (event == EVENT_SELECT)		{
-		//Récupère la touche
+		//Rï¿½cupï¿½re la touche
 		int result = menuRedefineGetNewKey(sub), i;
-		//Vérifie que ce n'est pas la même qu'une autre!
+		//Vï¿½rifie que ce n'est pas la mï¿½me qu'une autre!
 		for (i=0;i<NBRE_TOUCHES;i++)	{
 			if (menuConfig.ctrl.acuts[i] == result)
 				break;
 		}
 
-		//Le seul cas où il est permis d'avoir deux fois la même touche: (none) ;)
+		//Le seul cas oï¿½ il est permis d'avoir deux fois la mï¿½me touche: (none) ;)
 		if (i >= NBRE_TOUCHES || !result)
 			menuConfig.ctrl.acuts[sub->prop1] = result;
-		//La touche existe déjà (faisons attention à ce que ce ne soit pas le même raccourci)
+		//La touche existe dï¿½jï¿½ (faisons attention ï¿½ ce que ce ne soit pas le mï¿½me raccourci)
 		else if (i != sub->prop1)		{
 			sprintf(menuTempMessageText, "This key was already used for \'%s\'!\nThey have been exchanged.", GetSubMenuItemByInt(menu, i)->name);
 			MessageBoxTemp(menuTempMessageText, "Error", MB_NONE, 230, 120);
-			//On échange les touches dans ce cas
+			//On ï¿½change les touches dans ce cas
 			menuConfig.ctrl.acuts[i] = menuConfig.ctrl.acuts[sub->prop1];
 			menuConfig.ctrl.acuts[sub->prop1] = result;
 		}
 
-		//Met à jour le menu
+		//Met ï¿½ jour le menu
 		fctMainCtrlShortcuts(menu, sub, EVENT_INIT);
 	}
 	if (event == EVENT_DEFAULT)			{
@@ -1377,7 +1377,7 @@ SUBMENUITEM menuMainSoundRateItems[]=		{
 };
 
 SUBMENUITEM menuMainSoundStereoItems[]=		{
-	{"Stéréo", "", "", NULL, 0},
+	{"Stï¿½rï¿½o", "", "", NULL, 0},
 	{"Mono", "", "", NULL, 1},
 };
 
@@ -1888,7 +1888,7 @@ SUBMENU menuMainFileMusic=		{
 
 //End music player
 
-//Mettre un lien vers un menu principal est interdit!!! Mettre un lien vers le menu parent le fermera (autre parent non supporté).
+//Mettre un lien vers un menu principal est interdit!!! Mettre un lien vers le menu parent le fermera (autre parent non supportï¿½).
 SUBMENUITEM menuMainFileItems[]=		{
 	{"Load ROM", "Load and start a new game", "", NULL, 1},
 	{"Reset game", NULL, "", NULL, 2},
@@ -2306,7 +2306,7 @@ void fctMsgBoxAbout_Handle(WINDOW *w, int event)		{
 		int xx0, xx1, yy0, yy1,
 			x0, x1, y0, y1, larg, haut;
 		int arrow_offset_values[] = {0, 0, 1, 2, 3, 4, 4, 3, 2, 1};
-		//Position de la fenêtre (pour clipping)
+		//Position de la fenï¿½tre (pour clipping)
 		larg = (w->largeur * w->multiply) >> 8;
 		haut = (w->hauteur * w->multiply) >> 8;
 		x0 = (LARG - larg) / 2;
@@ -2328,12 +2328,12 @@ void fctMsgBoxAbout_Handle(WINDOW *w, int event)		{
 		u32 alphaSav, effectSav;
 		alphaSav = osl_currentAlphaCoeff, effectSav = osl_currentAlphaEffect;
 
-		//Flèche du haut
+		//Flï¿½che du haut
 		oslSetImageTileSize(imgNumbers, 0, 154, 14, 7);
 		oslSetAlpha(OSL_FX_ALPHA|OSL_FX_COLOR, RGBA(255, 255, 80, msgAboutArrowAlpha[0]));
 		oslDrawImageXY(imgNumbers, xx1 - 14 - 4, yy0 + 18 + 4 - arrow_offset_values[(msgBoxArrowOffset / 6) % numberof(arrow_offset_values)]);
 
-		//Flèche du bas
+		//Flï¿½che du bas
 		oslSetImageTileSize(imgNumbers, 0, 161, 14, 7);
 		oslSetAlpha(OSL_FX_ALPHA|OSL_FX_COLOR, RGBA(255, 255, 80, msgAboutArrowAlpha[1]));
 		oslDrawImageXY(imgNumbers, xx1 - 14 - 4, yy1 - 20 - 7 - 4 + arrow_offset_values[(msgBoxArrowOffset / 6) % numberof(arrow_offset_values)]);
@@ -2373,7 +2373,7 @@ void fctMsgBoxAbout_Handle(WINDOW *w, int event)		{
 		msgBoxArrowOffset++;
 
 /*		HandleSubMenu(&menuMsgBoxSaveConfig);
-		//Ne jamais laisser gérer ça par la boîte sinon elle se fermera!
+		//Ne jamais laisser gï¿½rer ï¿½a par la boï¿½te sinon elle se fermera!
 		osl_keys->pressed.cross = 0;*/
 	}
 }
@@ -2429,7 +2429,7 @@ void menuTakeScreenshot()		{
 				pspSaveState(STATE_TEMP);
 			}
 
-			//Génération du screenshot
+			//Gï¿½nï¿½ration du screenshot
 			machine_frame(0);
 			oslWriteImageFilePNG(&img, path, 0);
 
@@ -2664,7 +2664,7 @@ void SelectSubMenu(SUBMENU *s, char isNew)
 			s->fctGestion(s, NULL, EVENT_SET);
 		s->fctGestion(s, NULL, EVENT_INIT);
 	}
-	//Numérique => recopie les digits
+	//Numï¿½rique => recopie les digits
 	if (s->type == 3)		{
 		SUBMENUMINMAX *mm = (SUBMENUMINMAX*)s->items;
 		CreateDigitsFromStr(mm, mm->value, 1);
@@ -2803,7 +2803,7 @@ void DrawSubMenu(SUBMENU *s, int x, int y, int resetClipping)
 		for (i=0;i<mm->width;i++)
 			DrawDigitScroll(xx + LARGEUR_DIGIT * i, y + 10, mm->digitsPos[i] + 0.5f);
 		oslResetScreenClipping();
-		//Dessine les flèches
+		//Dessine les flï¿½ches
 		oslSetBilinearFilter(1);
 		oslSetImageTileSize(imgNumbers, 0, 154, 14, 7);
 		if (mm->flecheAnim > 0)		{
@@ -2834,11 +2834,11 @@ void DrawSubMenu(SUBMENU *s, int x, int y, int resetClipping)
 		oslDrawString(x + (170 - 5 - GetStringWidth(str)) / 2, y + 50, str);
 	}
 	else	{
-		//Sélection
+		//Sï¿½lection
 		posY = (int)(s->state.selPos + 0.5f);
 		yText = y;
 		if (s->state.active > 0)		{
-			//Petit effet spécial pour la sélection
+			//Petit effet spï¿½cial pour la sï¿½lection
 			int val = (menuFrameNb & 127);
 			if (menuAnimateCursor)		{
 				if (val >= 64)
@@ -2926,7 +2926,7 @@ void HandleSubMenu(SUBMENU *s)		{
 
 	if (s->active)			{
 		int destPos = 0;
-		//Type numérique
+		//Type numï¿½rique
 		if (s->type == 3)			{
 			SUBMENUMINMAX *mm = (SUBMENUMINMAX*)s->items;
 			int last = GetIntFromDigits(mm);
@@ -2979,7 +2979,7 @@ void HandleSubMenu(SUBMENU *s)		{
 				}
 			}
 			mm->flechePosX += (mm->flecheX * LARGEUR_DIGIT - mm->flechePosX) / 2.5f;
-			//Rien n'a changé? => pas d'emphase sur la flèche
+			//Rien n'a changï¿½? => pas d'emphase sur la flï¿½che
 			i = GetIntFromDigits(mm);
 			if ((mm->flecheAnim == 1 || mm->flecheAnim == -1) && i == last)
 				mm->flecheAnim = 0;
@@ -3007,7 +3007,7 @@ void HandleSubMenu(SUBMENU *s)		{
 				}
 				destPos = 0;
 			}
-			//Déplacement horizontal quand un choix est sélectionné
+			//Dï¿½placement horizontal quand un choix est sï¿½lectionnï¿½
 			if (gblChoice.parent == s)
 				destPos = 10;
 			else
@@ -3115,11 +3115,11 @@ void HandleSubMenu(SUBMENU *s)		{
 						link->active = 1;
 						SelectSubMenu(link, 1);
 					}
-					//Ne plus gérer
+					//Ne plus gï¿½rer
 					osl_keys->pressed.cross = 0;
 				}
 				else		{
-					//Ne plus gérer, sauf pour les choix
+					//Ne plus gï¿½rer, sauf pour les choix
 					if (SubMenuItemPositionSelected(s, &s->items[s->state.selection]))		{
 						if (s->type == 1)
 							osl_keys->pressed.cross = 0;
@@ -3137,7 +3137,7 @@ void HandleSubMenu(SUBMENU *s)		{
 						SelectSubMenu(s->parent, 0);
 						s->parent = NULL;
 						s->close = 1;
-						//Ne plus gérer
+						//Ne plus gï¿½rer
 						osl_keys->pressed.circle = 0;
 					}
 					else
@@ -3145,7 +3145,7 @@ void HandleSubMenu(SUBMENU *s)		{
 				}
 			}
 		}
-		//Déplacement
+		//Dï¿½placement
 		if (s->moving)		{
 			s->movingDist += min(2 + (s->movingDist / 6), 8);
 			s->movingArrive -= max(8 + (s->movingDist / 4), 16) * s->moving;
@@ -3154,10 +3154,10 @@ void HandleSubMenu(SUBMENU *s)		{
 				s->movingArrive = 0;
 			if (s->movingAlpha < 0)		{
 				s->movingAlpha = 0;
-				//Ancienne option => désactivée
+				//Ancienne option => dï¿½sactivï¿½e
 				if (s->active == 2)			{
 					s->active = -1;
-					//Remettre si ça bogue
+					//Remettre si ï¿½a bogue
 /*					if (s->close)			{
 						//Ferme tout
 						ss = s;
@@ -3237,7 +3237,7 @@ void DrawBackground()		{
 	sceGuEnable(GU_DITHER);
 //	oslClearScreen(RGB(0,0,128));
 
-	//Icônes standard
+	//Icï¿½nes standard
 	oslSetFont(ftStandard);
 	oslSetBkColor(RGBA(0,0,0,0));
 	oslSetTextColor(RGB(255,255,255));
@@ -3271,7 +3271,7 @@ void DrawBackground()		{
 		//Remplit le dernier bout
 		if (battLevel == 15)
 			battLevel = 16;
-		//Détermine la couleur
+		//Dï¿½termine la couleur
 		if (scePowerIsPowerOnline() && !scePowerIsBatteryCharging())
 			color = RGB(192, 192, 192);
 		else		{
@@ -3345,7 +3345,7 @@ void DrawBackgroundAfter()		{
 }
 
 void HandleBackground()		{
-	//La fenêtre courante
+	//La fenï¿½tre courante
 	HandleWindow(menuCurrentWindow);
 
 	//Fade
@@ -3357,7 +3357,7 @@ void HandleBackground()		{
 		if (fadeReason == 1)		{
 			stExtentions = stRomExtentions;
 			ShowMenuFileSelect(gblRomPath, 0);
-			//Fichier sélectionné?
+			//Fichier sï¿½lectionnï¿½?
 			if (menuFileSelectFileName[0])		{
 				char temp[MAX_PATH];
 				int lastMachine = gblMachineType;
@@ -3388,7 +3388,7 @@ void HandleBackground()		{
 		else if (fadeReason == 3)		{
 			stExtentions = stMusicExtentions;
 			ShowMenuFileSelect(gblMusicPath, 1);
-			//Fichier sélectionné?
+			//Fichier sï¿½lectionnï¿½?
 			if (menuFileSelectFileName[0])		{
 				strcpy(menuConfig.music.filename, menuFileSelectFileName);
 				MessageBoxEx(menuFileSelectFileName, "Now loading...", MB_NONE, 300);
@@ -3420,7 +3420,7 @@ void HandleBackground()		{
 		}
 	}
 	if (fadeLevel < 0 && fadeDirection < 0)			{
-		//Terminé
+		//Terminï¿½
 		fadeDirection = fadeLevel = 0;
 	}
 	menuFrameNb++;
@@ -3466,7 +3466,7 @@ void menuDrawIcons(MENU *m, int angle, int ajoutRayon)
 		oslSetImageTileSize(imgIcons, 0, m->items[i].iconOffsetY, 32, 32);
 		stretchX = 32.f * scale;
 		stretchY = 32.f * scale;
-		//Bilinéaire si redimensionnement
+		//Bilinï¿½aire si redimensionnement
 		oslSetBilinearFilter((int)(stretchX+0.5f) != 32 || (int)(stretchY+0.5f) != 32);
 		menuDrawImageSmallFloat(imgIcons, x, y, stretchX, stretchY);
 		angle = (angle + angleDiff) % 360;
@@ -3666,7 +3666,7 @@ void InitConfig()
 		menuRamStateFileName[0] = 0;
 	}
 
-/*	//Système
+/*	//Systï¿½me
 	char sValue[256];
 	int iValue;
 
@@ -3678,7 +3678,7 @@ void InitConfig()
 	if (sceUtilityGetSystemParamInt(PSP_SYSTEMPARAM_ID_INT_DAYLIGHTSAVINGS, &iValue) != PSP_SYSTEMPARAM_RETVAL_FAIL)
 		menuDayLightSaving = iValue;
 	if (sceUtilityGetSystemParamInt(PSP_SYSTEMPARAM_ID_INT_LANGUAGE, &iValue)!=PSP_SYSTEMPARAM_RETVAL_FAIL)
-		menuLanguage = iValue;					//Défaut: PSP_SYSTEMPARAM_LANGUAGE_ENGLISH
+		menuLanguage = iValue;					//Dï¿½faut: PSP_SYSTEMPARAM_LANGUAGE_ENGLISH
 	if (sceUtilityGetSystemParamString(PSP_SYSTEMPARAM_ID_STRING_NICKNAME, sValue, 256) != PSP_SYSTEMPARAM_RETVAL_FAIL)
 	{
 		//get nick name		
@@ -3740,7 +3740,7 @@ int RangeSetSubMenuValueInt(SUBMENUITEM *s, int *value, int set)		{
 				if (menu->items[i].prop1 == MASK_DEFAULT_MENU_VALUE)			{
 					SUBMENU *l = menu->items[i].link;
 					if (l)		{
-						//Numérique?
+						//Numï¿½rique?
 						if (l->type == 3)		{
 							SUBMENUMINMAX *smm = (SUBMENUMINMAX*)l->items;
 							if (*value < smm->min)
@@ -3782,7 +3782,7 @@ void UpdateMenus(int elements)
 
 		sprintf(menuMainVideoRenderItems[5].value, "%i", menuConfig.video.vibrance);
 		RangeSetSubMenuValueInt(&menuMainVideoRenderItems[5], &menuConfig.video.vibrance, 0);
-		//Frameskip max toujours supérieur au frameskip
+		//Frameskip max toujours supï¿½rieur au frameskip
 		menuConfig.video.frameskipMax = max(menuConfig.video.frameskip, menuConfig.video.frameskipMax);
 		RangeSetSubMenuValueInt(&menuMainVideoRenderItems[6], &menuConfig.video.leftBar, 1);
 		RangeSetSubMenuValueInt(&menuMainVideoRenderItems[7], &menuConfig.video.spriteLimit, 1);
@@ -3889,7 +3889,7 @@ void DrawWindow(WINDOW *w)		{
 	if (w->state == -1 || w->multiply <= 0)
 		return;
 
-	//S'assure que les fichiers vitaux sont chargés
+	//S'assure que les fichiers vitaux sont chargï¿½s
 	if (!imgBord)
 		menuLoadFilesMin();
 
@@ -3983,10 +3983,10 @@ void HandleWindow(WINDOW *w)		{
 			CloseWindow(w, 1);
 		if (osl_keys->pressed.circle)
 			CloseWindow(w, 0);
-		//Les autres ne doivent pas gérer de touche dans ce mode!
+		//Les autres ne doivent pas gï¿½rer de touche dans ce mode!
 		osl_keys->pressed.value = 0;
 	}
-	//Fermer la fenêtre
+	//Fermer la fenï¿½tre
 	if (w->state == 0 && w->multiply == 0)
 		DestroyWindow(w);
 }
@@ -4137,7 +4137,7 @@ void ShowMenuJoystickCalibration()			{
 			if (osl_keys->analogY == -128)
 				passokay = 1;
 			else if (passokay >= 1)			{
-				if (abs(osl_keys->analogY - curValue) >= 5)				//Trop bougé
+				if (abs(osl_keys->analogY - curValue) >= 5)				//Trop bougï¿½
 					curValue = osl_keys->analogY, passokay = 1;
 				else		{
 					if (osl_keys->analogY > curValue)
@@ -4151,7 +4151,7 @@ void ShowMenuJoystickCalibration()			{
 			if (osl_keys->analogY == 127)
 				passokay = 1;
 			else if (passokay >= 1)			{
-				if (abs(osl_keys->analogY - curValue) >= 5)				//Trop bougé
+				if (abs(osl_keys->analogY - curValue) >= 5)				//Trop bougï¿½
 					curValue = osl_keys->analogY, passokay = 1;
 				else		{
 					if (osl_keys->analogY < curValue)
@@ -4165,7 +4165,7 @@ void ShowMenuJoystickCalibration()			{
 			if (osl_keys->analogX == -128)
 				passokay = 1;
 			else if (passokay >= 1)			{
-				if (abs(osl_keys->analogX - curValue) >= 5)				//Trop bougé
+				if (abs(osl_keys->analogX - curValue) >= 5)				//Trop bougï¿½
 					curValue = osl_keys->analogX, passokay = 1;
 				else		{
 					if (osl_keys->analogX > curValue)
@@ -4179,7 +4179,7 @@ void ShowMenuJoystickCalibration()			{
 			if (osl_keys->analogX == 127)
 				passokay = 1;
 			else if (passokay >= 1)			{
-				if (abs(osl_keys->analogX - curValue) >= 5)				//Trop bougé
+				if (abs(osl_keys->analogX - curValue) >= 5)				//Trop bougï¿½
 					curValue = osl_keys->analogX, passokay = 1;
 				else		{
 					if (osl_keys->analogX < curValue)
@@ -4213,7 +4213,7 @@ void ShowMenuJoystickCalibration()			{
 
 void InitMenus()		{
 	menuMainSoundStereoItems[1].disabled = 1;
-	//Désactive les options inutiles (reset SMS et Screenshot)
+	//Dï¿½sactive les options inutiles (reset SMS et Screenshot)
 	menuMainFileItems[1].disabled = !menuIsInGame;
 	menuMainFileItems[2].disabled = !menuIsInGame || gblMachineType != EM_GBC;
 	menuMainFileItems[3].disabled = !menuIsInGame || nCheats == 0;
@@ -4231,7 +4231,7 @@ SUBMENUITEM menuMsgBoxReloadConfigItems[]=		{
 };
 
 void LoadUserDefaultConfig()		{
-	//Recopie la config. par défaut
+	//Recopie la config. par dï¿½faut
 	OuvreFichierConfig("default.ini", NULL);
 	memcpy(menuConfigUserDefault, &menuConfig, sizeof(&menuConfigUserDefault));
 	memcpy(menuConfigUserMachineDefault, &menuConfig, sizeof(&menuConfigUserMachineDefault));
@@ -4271,7 +4271,7 @@ int fctMsgBoxReloadConfig(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 		if (!sub->disabled)		{
 			//Sauver pour tous
 			if (sub->prop1 == 1)
-				//Recopie la config. par défaut
+				//Recopie la config. par dï¿½faut
 				memcpy(&menuConfig, menuConfigDefault, sizeof(menuConfig));
 			else if (sub->prop1 == 0)		{
 				LoadUserDefaultConfig();
@@ -4322,7 +4322,7 @@ void fctMsgBoxReloadConfig_Handle(WINDOW *w, int event)		{
 	}
 	else if (event == EVENT_HANDLE)		{
 		HandleSubMenu(&menuMsgBoxReloadConfig);
-		//Ne jamais laisser gérer ça par la boîte sinon elle se fermera!
+		//Ne jamais laisser gï¿½rer ï¿½a par la boï¿½te sinon elle se fermera!
 		osl_keys->pressed.cross = 0;
 	}
 }
@@ -4346,7 +4346,7 @@ SUBMENUITEM menuMsgBoxSaveConfigItems_GBC[]=		{
 int fctMsgBoxSaveConfig(SUBMENU *menu, SUBMENUITEM *sub, u32 event)
 {
 	if (event == EVENT_SET)		{
-		//Première possibilité dispo uniquement en jeu
+		//Premiï¿½re possibilitï¿½ dispo uniquement en jeu
 		if (!menuIsInGame)
 			menu->items = menuMsgBoxSaveConfigItems_noGame, menu->nbItems = numberof(menuMsgBoxSaveConfigItems_noGame);
 		else if (gblMachineType == EM_SMS)
@@ -4407,7 +4407,7 @@ void fctMsgBoxSaveConfig_Handle(WINDOW *w, int event)		{
 	}
 	else if (event == EVENT_HANDLE)		{
 		HandleSubMenu(&menuMsgBoxSaveConfig);
-		//Ne jamais laisser gérer ça par la boîte sinon elle se fermera!
+		//Ne jamais laisser gï¿½rer ï¿½a par la boï¿½te sinon elle se fermera!
 		osl_keys->pressed.cross = 0;
 	}
 }
@@ -4432,11 +4432,11 @@ void menuUsbUpdate()		{
 static void menuOnSecondPassed()
 {
 	//Batterie
-	pspTime local_time;
+	ScePspDateTime local_time;
 	batteryPercentage = -1;
 	//L'heure
 	sceRtcGetCurrentClockLocalTime(&local_time);
-	//Batterie présente?
+	//Batterie prï¿½sente?
 	if (scePowerIsBatteryExist()) {
 		char batteryTime[32];
 		int batteryLifeTime;
@@ -4448,7 +4448,7 @@ static void menuOnSecondPassed()
 		else
 			batteryTime[0] = 0;
 		batteryPercentage = scePowerGetBatteryLifePercent();
-		sprintf(menuInfoBattery, "%02i:%02i | Batt: %i%%%s, %i°C",
+		sprintf(menuInfoBattery, "%02i:%02i | Batt: %i%%%s, %iï¿½C",
 			local_time.hour, local_time.minutes,
 			batteryPercentage,
 			batteryTime,
@@ -4495,7 +4495,7 @@ void menuPlusShowMenu()
 	InitMenus();
 	menuUsbUpdate();
 
-	//D'abord aucun n'est affiché
+	//D'abord aucun n'est affichï¿½
 	if (bFirstTime)		{
 		for (i=0;i<menuMain.nbItems;i++)		{
 			menuMain.items[i].subMenu->active = (i == menuMainSelectedOption) ? 1 : -1;
@@ -4503,14 +4503,14 @@ void menuPlusShowMenu()
 		}
 	}
 
-	//La première fois...
+	//La premiï¿½re fois...
 	if (!menuIsInGame)		{
 		menuDefaultExecute[0] = 0;
 		LoadUserDefaultConfig();
 		LoadMyPlacesFile();
 		OuvreFichierConfig("plugins.ini", "OnStart");
 		ScriptAjouteProcedures("plugins.ini", &menuMainMiscCommands, NULL);
-		//Exécute la routine par défaut
+		//Exï¿½cute la routine par dï¿½faut
 		if (menuDefaultExecute[0])
 			OuvreFichierConfig("plugins.ini", menuDefaultExecute);
 		GetSubMenuItemByInt(&menuMainMisc, 88)->disabled = (menuMainMiscCommands.nbItems <= 0);
@@ -4565,7 +4565,7 @@ void menuPlusShowMenu()
 		}
 		HandleBackground();
 
-		//Gestion de la sauvegarde des paramètres
+		//Gestion de la sauvegarde des paramï¿½tres
 		if (osl_keys->pressed.triangle)		{
 			SUBMENU *sm = &menuMsgBoxSaveConfig;
 			MessageBoxAsync("Save configuration for:", "Question", MB_OKCANCEL, 200, fctMsgBoxSaveConfig_Close, fctMsgBoxSaveConfig_Handle);
@@ -4622,14 +4622,14 @@ void menuPlusShowMenu()
 					menuMainSelectedOption += menuMain.nbItems;
 				menuDesiredAngle = 360.f - (menuMainSelectedOption * 360.f / menuMain.nbItems);
 				s = menuMainItems[menuMainSelectedOption].subMenu;
-				//Actif (dessiné) mais ne gère pas les touches (nouvelle option)
+				//Actif (dessinï¿½) mais ne gï¿½re pas les touches (nouvelle option)
 				s->active = 1;
 				s->moving = moving;
 				s->movingDist = 0;
 				s->movingAlpha = 255;
 				s->movingArrive = 140 * s->moving;
 				s->close = 0;
-				//Détruit les enfants
+				//Dï¿½truit les enfants
 				s->child = NULL;
 				//Trouve le plus petit enfant de l'ancienne option...
 				s = menuMainItems[lastOption].subMenu;
@@ -4650,7 +4650,7 @@ void menuPlusShowMenu()
 			}
 		}
 
-		//Première animation (entrée du menu en cercle)
+		//Premiï¿½re animation (entrï¿½e du menu en cercle)
 		if (!menuEndingFade)
 			nRayon -= 7;
 		if (nRayon > 0)			{
@@ -4658,10 +4658,10 @@ void menuPlusShowMenu()
 		}
 		else		{
 			float tmpMenuAngle;
-			//Arrivée du cercle terminée
+			//Arrivï¿½e du cercle terminï¿½e
 			nRayon = 0;
 			tmpMenuAngle = adapteAnglef(menuDesiredAngle, menuAngle);
-			//Animation de tournant terminée
+			//Animation de tournant terminï¿½e
 //			if (oslAbs(tmpMenuAngle - menuDesiredAngle) < 0.5f)
 //				moving = 0;
 //				menuAngle = menuDesiredAngle;
@@ -4694,7 +4694,7 @@ void menuPlusShowMenu()
 				stateDisplayTimer = 0;
 			stateLastMenu = s;
 			stateLastOption = s->state.selection;
-			//<0 = désactivé, réactive si l'option a changé
+			//<0 = dï¿½sactivï¿½, rï¿½active si l'option a changï¿½
 			if (stateDisplayTimer >= 0)			{
 				if (stateDisplayTimer == 15)		{
 					if (!DoesSlotExists(s->items[s->state.selection].prop1))
@@ -4706,7 +4706,7 @@ void menuPlusShowMenu()
 					stateDisplayTimer++;
 				//Charge le state et l'image
 				if (stateDisplayTimer == 40)		{
-					//Pas de jeu chargé?
+					//Pas de jeu chargï¿½?
 					if (DoesSlotExists(s->items[s->state.selection].prop1))			{
 						int tmp = bitmap.depth;
 						bitmap.depth = 16;
@@ -4730,7 +4730,7 @@ void menuPlusShowMenu()
 		else
 			stateDisplayTimer = 0;
 
-		//Ne pas afficher le hint pendant ce temps-là
+		//Ne pas afficher le hint pendant ce temps-lï¿½
 		if (nRayon > 0)
 			gblHint.active = 0;
 		HandleHint(&gblHint);
@@ -4943,7 +4943,7 @@ u32 ControlsMenuUpdate(u32 buttons)		{
 	if (menuGetMenuKey(&buttons, MENUKEY_SCREENSHOT))		{
 		menuTakeScreenshot();
 		menuDisplayStatusMessage("Screenshot saved", -1);
-		//Ne pas garder le state en mémoire quand on est ingame
+		//Ne pas garder le state en mï¿½moire quand on est ingame
 		if (menuTempStateMemory)		{
 			free(menuTempStateMemory);
 			menuTempStateMemory = NULL;
@@ -5034,7 +5034,7 @@ void menuStandardVblank()			{
 void menuSoundShowDisplay()			{
 	float pos;
 	if (menuSoundBoxActive > 0 || menuSoundBoxOpen)		{
-		//La première fois, calcule la taille max
+		//La premiï¿½re fois, calcule la taille max
 		if (menuSoundBoxActive == MENU_SOUND_BOX_ACTIVE_MAX)		{
 			menuSoundBoxWidth[0] = GetStringWidth(menuSoundTitle);
 			menuSoundBoxWidth[1] = GetStringWidth(menuSoundArtist);
