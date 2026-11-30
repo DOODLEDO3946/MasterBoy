@@ -69,7 +69,7 @@ ASFLAGS = -c $(CFLAGS)
 LIBDIR = 
 #LDFLAGS = -Wl,-Map -Wl,MasterBoy.map
 #LDFLAGS =
-LIBS = -losl -lpng -lz -lbz2 \
+LIBS = -losl  -ljpeg -lpng -lz -lbz2 \
 		-lpspsdk -lpsphprm -lpspctrl -lpspumd -lpsprtc -lpsppower -lpspusb -lpspusbstor -lpspgu -lpspaudiolib -lpspaudio -lstdc++ -lm
 
 #EXTRA_TARGETS = kxploit
